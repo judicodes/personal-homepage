@@ -86,7 +86,7 @@ body { min-height: 100vh; }
   }
 }
 
-/* Floating doodles (flamingo, disco ball, ghost, bat). Motion only when the
+/* Floating doodles (ghost, bat) and the swinging disco ball. Motion only when the
    visitor hasn't asked for less of it; otherwise they simply sit still. */
 @media (prefers-reduced-motion: no-preference) {
   .float {
@@ -95,11 +95,20 @@ body { min-height: 100vh; }
   .float-slow {
     animation: float 9s ease-in-out infinite;
   }
+  .sway {
+    transform-origin: 50% 0;
+    animation: sway 5s ease-in-out infinite;
+  }
 }
 
 @keyframes float {
   0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
   50%      { transform: translateY(-8px) rotate(calc(var(--tilt, 0deg) + 3deg)); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg); }
 }
 
 @keyframes doodle-draw {
