@@ -8,8 +8,9 @@ import Stars from "./doodles/Stars.astro";
 <section id="hello" class="pb-24 sm:pb-28 reveal scroll-mt-20">
   <div class="max-w-5xl mx-auto px-6 flex flex-wrap items-start gap-12 md:gap-16">
     <!-- Photo -->
-    <div class="w-full max-w-60 md:max-w-80 md:flex-[1_1_260px]">
-      <div class="relative">
+    <!-- Phone: photo and flamingo side by side. Desktop: flamingo below. -->
+    <div class="w-full flex items-end gap-6 md:block md:max-w-80 md:flex-[1_1_260px]">
+      <div class="relative w-full max-w-60 md:max-w-none">
       <Image
         src={photo}
         alt="Judith Böhlert"
@@ -22,7 +23,7 @@ import Stars from "./doodles/Stars.astro";
       </p>
       </div>
       <!-- Flamingo standing below the photo -->
-      <Flamingo class="hidden md:block mx-auto mt-12 w-[90px] h-[150px] text-accent" />
+      <Flamingo class="shrink-0 w-[60px] h-[100px] md:mx-auto md:mt-12 md:w-[90px] md:h-[150px] text-accent" />
     </div>
 
     <!-- Bio -->
