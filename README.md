@@ -16,6 +16,7 @@ Personal website built with [Astro](https://astro.build), [Tailwind CSS v4](http
 | `/`        | Main page — Hero, About, Services |
 | `/connect` | Standalone link-tree page         |
 | `/imprint` | Legal imprint (§ 5 DDG)           |
+| `/datenschutz` | Privacy policy                |
 
 ## Development
 
@@ -31,9 +32,21 @@ npm run build
 npm run preview
 ```
 
-## Dark mode
+## Design
 
-Dark mode uses Tailwind's class strategy (`.dark` on `<html>`). On first load, `prefers-color-scheme` is respected and the preference is persisted to `localStorage`. A toggle in the nav switches modes manually.
+Dark only, no theme toggle. All colours live as Tailwind theme tokens in `src/styles/global.css`.
+
+| Name          | Hex       | Token        | Use                         |
+| ------------- | --------- | ------------ | --------------------------- |
+| Ink           | `#0E0F11` | `surface`    | Page background             |
+| Graphite      | `#131518` | `raised`     | Cards                       |
+| Graphite Lift | `#15171A` | `hover`      | Row hover                   |
+| Slate Line    | `#25272B` | `line`       | Borders and dividers        |
+| Paper         | `#F1EFEA` | `fg`         | Text                        |
+| Fog           | `#9A9DA3` | `fg-muted`   | Secondary text              |
+| Rose          | `#F2A5BC` | `accent`     | Doodles, icons, hover, focus |
+
+Type: Linea for the name in the hero only, Inter for everything else. Icons: [Tabler](https://tabler.io/icons) outline, via `src/components/Icon.astro`.
 
 ## License
 

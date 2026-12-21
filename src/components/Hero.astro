@@ -1,6 +1,6 @@
 ---
 // Hero section: eyebrow, name, tagline with a hand-drawn underline, links.
-import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Icon from './Icon.astro';
 
 const linkClass =
   'inline-flex items-center gap-1.5 text-[15px] font-medium text-fg underline decoration-1 underline-offset-4 decoration-fg/40 hover:text-accent hover:decoration-accent transition-colors duration-150';
@@ -42,7 +42,7 @@ const linkClass =
         class={linkClass}
       >
         Low Noise Newsletter
-        <ArrowUpRight size={15} stroke-width={1.5} aria-hidden="true" />
+        <Icon name="arrow-up-right" size={15} />
       </a>
       <a
         href="https://www.linkedin.com/in/jboehlert/"
@@ -52,7 +52,7 @@ const linkClass =
         class={linkClass}
       >
         LinkedIn
-        <ArrowUpRight size={15} stroke-width={1.5} aria-hidden="true" />
+        <Icon name="arrow-up-right" size={15} />
       </a>
       <a
         href="mailto:hello@judithboehlert.com"

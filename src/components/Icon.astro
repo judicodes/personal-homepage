@@ -1,0 +1,52 @@
+---
+// Every icon on the site comes from Tabler (https://tabler.io/icons), outline
+// set. Astro imports each SVG as a component and inlines it at build time, so
+// no icon is fetched at runtime. To add one, import it here and add it to
+// `icons`; the name is its key.
+import ArrowUpRight from '@tabler/icons/outline/arrow-up-right.svg';
+import BrandLinkedin from '@tabler/icons/outline/brand-linkedin.svg';
+import ChevronLeft from '@tabler/icons/outline/chevron-left.svg';
+import ChevronRight from '@tabler/icons/outline/chevron-right.svg';
+import Mail from '@tabler/icons/outline/mail.svg';
+import Microphone from '@tabler/icons/outline/microphone.svg';
+import Rss from '@tabler/icons/outline/rss.svg';
+import Terminal from '@tabler/icons/outline/terminal-2.svg';
+import Tool from '@tabler/icons/outline/tool.svg';
+import Users from '@tabler/icons/outline/users.svg';
+import World from '@tabler/icons/outline/world.svg';
+
+const icons = {
+  'arrow-up-right': ArrowUpRight,
+  'brand-linkedin': BrandLinkedin,
+  'chevron-left': ChevronLeft,
+  'chevron-right': ChevronRight,
+  mail: Mail,
+  microphone: Microphone,
+  rss: Rss,
+  terminal: Terminal,
+  tool: Tool,
+  users: Users,
+  world: World,
+};
+
+export type IconName = keyof typeof icons;
+
+interface Props {
+  name: IconName;
+  size?: number;
+  strokeWidth?: number;
+  class?: string;
+}
+
+const { name, size = 24, strokeWidth = 1.5, class: className } = Astro.props;
+const Svg = icons[name];
+---
+
+<Svg
+  width={size}
+  height={size}
+  stroke-width={strokeWidth}
+  class={className}
+  aria-hidden="true"
+  focusable="false"
+/>

@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
+import Icon from "../components/Icon.astro";
 ---
 
 <BaseLayout
@@ -12,15 +13,15 @@ import Footer from "../components/Footer.astro";
   <main
     id="main-content"
     lang="de"
-    class="max-w-4xl mx-auto px-6 py-16 sm:py-24"
+    class="max-w-5xl mx-auto px-6 py-16 sm:py-24"
   >
-    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-fg mb-10">
+    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-fg mb-10">
       Datenschutzerklärung
     </h1>
 
     <div class="max-w-2xl space-y-8 text-fg-muted leading-relaxed text-sm">
       <section>
-        <h2 class="font-serif text-xl font-bold text-fg mb-3">
+        <h2 class="text-xl font-semibold text-fg mb-3">
           Verantwortlicher
         </h2>
         <address class="not-italic space-y-1">
@@ -31,7 +32,7 @@ import Footer from "../components/Footer.astro";
             E-Mail:
             <a
               href="mailto:hello@judithboehlert.com"
-              class="underline underline-offset-2 hover:text-accent transition-colors duration-150"
+              class="underline decoration-1 underline-offset-4 decoration-fg-muted/40 hover:text-accent hover:decoration-accent transition-colors duration-150"
             >
               hello@judithboehlert.com
             </a>
@@ -40,7 +41,7 @@ import Footer from "../components/Footer.astro";
       </section>
 
       <section class="space-y-3">
-        <h2 class="font-serif text-xl font-bold text-fg mb-3">Hosting</h2>
+        <h2 class="text-xl font-semibold text-fg mb-3">Hosting</h2>
         <p>
           Diese Website wird gehostet bei Vercel Inc., 340 Pine Street, Suite
           701, San Francisco, CA 94104, USA. Beim Aufruf der Website werden
@@ -63,7 +64,7 @@ import Footer from "../components/Footer.astro";
             href="https://vercel.com/legal/privacy-policy"
             target="_blank"
             rel="noopener noreferrer"
-            class="underline underline-offset-2 hover:text-accent transition-colors duration-150"
+            class="underline decoration-1 underline-offset-4 decoration-fg-muted/40 hover:text-accent hover:decoration-accent transition-colors duration-150"
           >
             Datenschutzerklärung von Vercel
           </a>.
@@ -82,7 +83,7 @@ import Footer from "../components/Footer.astro";
       </section>
 
       <section class="space-y-3">
-        <h2 class="font-serif text-xl font-bold text-fg mb-3">
+        <h2 class="text-xl font-semibold text-fg mb-3">
           Analyse (Vercel Analytics)
         </h2>
         <p>
@@ -105,7 +106,7 @@ import Footer from "../components/Footer.astro";
             href="https://vercel.com/docs/analytics/privacy-policy"
             target="_blank"
             rel="noopener noreferrer"
-            class="underline underline-offset-2 hover:text-accent transition-colors duration-150"
+            class="underline decoration-1 underline-offset-4 decoration-fg-muted/40 hover:text-accent hover:decoration-accent transition-colors duration-150"
           >
             Vercel Analytics &amp; Privacy
           </a>.
@@ -113,7 +114,7 @@ import Footer from "../components/Footer.astro";
       </section>
 
       <section>
-        <h2 class="font-serif text-xl font-bold text-fg mb-3">Schriftarten</h2>
+        <h2 class="text-xl font-semibold text-fg mb-3">Schriftarten</h2>
         <p>
           Alle auf dieser Website verwendeten Schriftarten werden lokal von
           meinem Server ausgeliefert. Eine Verbindung zu Servern Dritter, etwa
@@ -122,7 +123,7 @@ import Footer from "../components/Footer.astro";
       </section>
 
       <section>
-        <h2 class="font-serif text-xl font-bold text-fg mb-3">Externe Links</h2>
+        <h2 class="text-xl font-semibold text-fg mb-3">Externe Links</h2>
         <p>
           Diese Website enthält Links zu externen Diensten (u. a. LinkedIn).
           Beim Anklicken dieser Links verlassen Sie diese Website. Für die
@@ -132,7 +133,7 @@ import Footer from "../components/Footer.astro";
       </section>
 
       <section>
-        <h2 class="font-serif text-xl font-bold text-fg mb-3">
+        <h2 class="text-xl font-semibold text-fg mb-3">
           Kontaktaufnahme per E-Mail
         </h2>
         <p>
@@ -148,7 +149,7 @@ import Footer from "../components/Footer.astro";
       </section>
 
       <section class="space-y-3">
-        <h2 class="font-serif text-xl font-bold text-fg mb-3">Ihre Rechte</h2>
+        <h2 class="text-xl font-semibold text-fg mb-3">Ihre Rechte</h2>
         <p>
           Soweit personenbezogene Daten verarbeitet werden, stehen Ihnen
           folgende Rechte zu:
@@ -165,7 +166,7 @@ import Footer from "../components/Footer.astro";
           Zur Ausübung Ihrer Rechte wenden Sie sich bitte per E-Mail an
           <a
             href="mailto:hello@judithboehlert.com"
-            class="underline underline-offset-2 hover:text-accent transition-colors duration-150"
+            class="underline decoration-1 underline-offset-4 decoration-fg-muted/40 hover:text-accent hover:decoration-accent transition-colors duration-150"
           >
             hello@judithboehlert.com
           </a>.
@@ -173,7 +174,7 @@ import Footer from "../components/Footer.astro";
       </section>
 
       <section class="space-y-3">
-        <h2 class="font-serif text-xl font-bold text-fg mb-3">
+        <h2 class="text-xl font-semibold text-fg mb-3">
           Widerruf und Widerspruch
         </h2>
         <p>
@@ -191,7 +192,7 @@ import Footer from "../components/Footer.astro";
           Widerspruch formlos per E-Mail an
           <a
             href="mailto:hello@judithboehlert.com"
-            class="underline underline-offset-2 hover:text-accent transition-colors duration-150"
+            class="underline decoration-1 underline-offset-4 decoration-fg-muted/40 hover:text-accent hover:decoration-accent transition-colors duration-150"
           >
             hello@judithboehlert.com
           </a>.
@@ -199,7 +200,7 @@ import Footer from "../components/Footer.astro";
       </section>
 
       <section>
-        <h2 class="font-serif text-xl font-bold text-fg mb-3">
+        <h2 class="text-xl font-semibold text-fg mb-3">
           Beschwerderecht bei der Aufsichtsbehörde
         </h2>
         <p>
@@ -216,7 +217,7 @@ import Footer from "../components/Footer.astro";
               href="https://www.datenschutz-berlin.de"
               target="_blank"
               rel="noopener noreferrer"
-              class="underline underline-offset-2 hover:text-accent transition-colors duration-150"
+              class="underline decoration-1 underline-offset-4 decoration-fg-muted/40 hover:text-accent hover:decoration-accent transition-colors duration-150"
             >
               www.datenschutz-berlin.de
             </a>
@@ -229,26 +230,13 @@ import Footer from "../components/Footer.astro";
       </section>
     </div>
 
-    <div class="mt-12 pt-8 border-t border-black/5 dark:border-white/5">
+    <div class="mt-12 pt-8 border-t border-line">
       <a
         href="/"
         lang="en"
-        class="text-sm text-fg-muted hover:text-accent dark:hover:text-accent transition-colors duration-150 inline-flex items-center gap-1"
+        class="text-sm text-fg-muted hover:text-accent transition-colors duration-150 inline-flex items-center gap-1"
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m15 18-6-6 6-6"></path>
-        </svg>
+        <Icon name="chevron-left" size={14} />
         Back to homepage
       </a>
     </div>

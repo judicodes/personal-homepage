@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
+import Icon from "../components/Icon.astro";
 ---
 
 <BaseLayout
@@ -12,18 +13,18 @@ import Footer from "../components/Footer.astro";
   <main
     id="main-content"
     lang="de"
-    class="max-w-4xl mx-auto px-6 py-16 sm:py-24"
+    class="max-w-5xl mx-auto px-6 py-16 sm:py-24"
   >
-    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-fg mb-10">
+    <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-fg mb-10">
       Impressum
     </h1>
 
     <div
-      class="prose prose-neutral max-w-2xl space-y-8 text-fg-muted leading-relaxed"
+      class="max-w-2xl space-y-8 text-fg-muted leading-relaxed"
     >
       <!-- Angaben gemäß § 5 DDG -->
       <section>
-        <h2 class="font-serif text-xl font-bold text-fg mb-3">
+        <h2 class="text-xl font-semibold text-fg mb-3">
           Angaben gemäß § 5 DDG
         </h2>
         <address class="not-italic space-y-1 text-sm">
@@ -36,14 +37,14 @@ import Footer from "../components/Footer.astro";
 
       <!-- Kontakt -->
       <section>
-        <h2 class="font-serif text-xl font-bold text-fg mb-3">Kontakt</h2>
+        <h2 class="text-xl font-semibold text-fg mb-3">Kontakt</h2>
         <dl class="space-y-1 text-sm">
           <div class="flex gap-2">
             <dt class="font-medium text-fg min-w-16">E-Mail:</dt>
             <dd>
               <a
                 href="mailto:hello@judithboehlert.com"
-                class="underline underline-offset-2 hover:text-accent transition-colors duration-150"
+                class="underline decoration-1 underline-offset-4 decoration-fg-muted/40 hover:text-accent hover:decoration-accent transition-colors duration-150"
               >
                 hello@judithboehlert.com
               </a>
@@ -54,7 +55,7 @@ import Footer from "../components/Footer.astro";
 
       <!-- Umsatzsteuer-ID -->
       <section>
-        <h2 class="font-serif text-xl font-bold text-fg mb-3">
+        <h2 class="text-xl font-semibold text-fg mb-3">
           Umsatzsteuer-Identifikationsnummer
         </h2>
         <p class="text-sm">
@@ -66,7 +67,7 @@ import Footer from "../components/Footer.astro";
 
       <!-- Verantwortlich für den Inhalt -->
       <section>
-        <h2 class="font-serif text-xl font-bold text-fg mb-3">
+        <h2 class="text-xl font-semibold text-fg mb-3">
           Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
         </h2>
         <address class="not-italic space-y-1 text-sm">
@@ -78,7 +79,7 @@ import Footer from "../components/Footer.astro";
 
       <!-- Haftungsausschluss -->
       <section>
-        <h2 class="font-serif text-xl font-bold text-fg mb-3">
+        <h2 class="text-xl font-semibold text-fg mb-3">
           Haftungsausschluss
         </h2>
 
@@ -113,7 +114,7 @@ import Footer from "../components/Footer.astro";
 
       <!-- Verbraucherschlichtung -->
       <section>
-        <h2 class="font-serif text-xl font-bold text-fg mb-3">
+        <h2 class="text-xl font-semibold text-fg mb-3">
           Verbraucher&shy;streit&shy;beilegung
         </h2>
         <p class="text-sm">
@@ -124,7 +125,7 @@ import Footer from "../components/Footer.astro";
 
       <!-- Colophon -->
       <section>
-        <h2 class="font-serif text-xl font-bold text-fg mb-3">Colophon</h2>
+        <h2 class="text-xl font-semibold text-fg mb-3">Colophon</h2>
         <p lang="en" class="text-sm">
           Body text is set in Inter and Playfair Display. The display font is
           Linea, designed by students at ESA (École Supérieure des Arts) as part
@@ -133,7 +134,7 @@ import Footer from "../components/Footer.astro";
             href="https://typotheque.le75.be/"
             target="_blank"
             rel="noopener noreferrer"
-            class="underline underline-offset-2 hover:text-accent transition-colors duration-150"
+            class="underline decoration-1 underline-offset-4 decoration-fg-muted/40 hover:text-accent hover:decoration-accent transition-colors duration-150"
             >typothèque de l'ESA le 75</a
           >, under a GNU/GPL licence. The version used here is modified: it adds
           an ö, built from the typeface's own shapes. No other glyph is changed.
@@ -141,26 +142,13 @@ import Footer from "../components/Footer.astro";
       </section>
     </div>
 
-    <div class="mt-12 pt-8 border-t border-black/5 dark:border-white/5">
+    <div class="mt-12 pt-8 border-t border-line">
       <a
         href="/"
         lang="en"
-        class="text-sm text-fg-muted hover:text-accent dark:hover:text-accent transition-colors duration-150 inline-flex items-center gap-1"
+        class="text-sm text-fg-muted hover:text-accent transition-colors duration-150 inline-flex items-center gap-1"
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m15 18-6-6 6-6"></path>
-        </svg>
+        <Icon name="chevron-left" size={14} />
         Back to homepage
       </a>
     </div>

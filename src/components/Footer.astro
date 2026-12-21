@@ -2,19 +2,19 @@
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-black/5 dark:border-white/5 py-8 mt-24">
-  <div class="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-fg-muted">
+<footer class="border-t border-line py-8">
+  <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-fg-muted">
     <p>&copy; {year} Judith Böhlert. All rights reserved.</p>
-    <nav aria-label="Footer navigation" class="flex items-center gap-4">
+    <nav aria-label="Footer navigation" class="flex items-center gap-5">
       <a
         href="/datenschutz"
-        class="hover:text-fg transition-colors duration-150"
+        class="underline decoration-1 underline-offset-4 decoration-fg-muted/40 hover:text-fg transition-colors duration-150"
       >
         Datenschutz
       </a>
       <a
         href="/imprint"
-        class="hover:text-fg transition-colors duration-150"
+        class="underline decoration-1 underline-offset-4 decoration-fg-muted/40 hover:text-fg transition-colors duration-150"
       >
         Impressum
       </a>

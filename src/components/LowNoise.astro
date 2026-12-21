@@ -1,23 +1,53 @@
-<section id="low-noise" class="border-t border-black/5 dark:border-white/5 reveal">
-  <div class="max-w-4xl mx-auto px-6 py-16 sm:py-24">
-    <div class="max-w-xl">
-      <p class="text-sm font-medium tracking-widest uppercase text-accent mb-4">
-        Low Noise Newsletter
-      </p>
-      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-fg mb-4">
-        Occasional signal, no spam
-      </h2>
-      <p class="text-fg-muted leading-relaxed mb-8">
-        Trying to find calm in the chaos of tech. Perspectives on working independently in tech, and life outside the traditional 9 to 5.
-      </p>
-      <a
-        href="https://lownoiseclub.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-accent text-accent-on text-sm font-medium hover:bg-accent-hover transition-colors duration-150"
-      >
-        Subscribe ↗
-      </a>
+---
+import Icon from './Icon.astro';
+---
+
+<section id="low-noise" class="pb-24 sm:pb-28 reveal scroll-mt-20">
+  <div class="max-w-5xl mx-auto px-6">
+    <div
+      class="rounded-2xl border border-line bg-raised p-8 sm:p-12 flex flex-wrap items-center justify-between gap-10"
+    >
+      <div class="max-w-xl">
+        <p class="text-[13px] tracking-[0.14em] uppercase text-fg-muted mb-3.5">
+          Low Noise Newsletter
+        </p>
+        <h2 class="text-3xl sm:text-[34px] font-semibold tracking-tight leading-tight text-fg mb-3.5">
+          Occasional signal, no spam
+        </h2>
+        <p class="text-[17px] leading-relaxed text-fg-muted">
+          Trying to find calm in the chaos of tech. Perspectives on working
+          independently in tech, and life outside the traditional 9 to 5.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Hand-drawn arrow pointing at the button -->
+        <svg
+          aria-hidden="true"
+          width="64"
+          height="40"
+          viewBox="0 0 64 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="hidden sm:block text-accent"
+        >
+          <path class="doodle" d="M3 30c8-14 22-22 38-19 6 1 11 4 15 8" />
+          <path d="M50 13l7 7-9 2" />
+        </svg>
+        <a
+          href="https://lownoiseclub.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Subscribe to Low Noise (opens in new tab)"
+          class="inline-flex items-center gap-2 min-h-12 px-6 rounded-full bg-fg text-surface text-[15px] font-semibold hover:bg-accent transition-colors duration-150"
+        >
+          Subscribe
+          <Icon name="arrow-up-right" size={16} strokeWidth={2} />
+        </a>
+      </div>
     </div>
   </div>
 </section>
