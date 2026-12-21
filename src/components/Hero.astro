@@ -1,86 +1,66 @@
 ---
-// Hero section: name, title, tagline, contact links
+// Hero section: eyebrow, name, tagline with a hand-drawn underline, links.
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+
+const linkClass =
+  'inline-flex items-center gap-1.5 text-[15px] font-medium text-fg underline decoration-1 underline-offset-4 decoration-fg/40 hover:text-accent hover:decoration-accent transition-colors duration-150';
 ---
 
-<section class="py-24 sm:py-32">
-  <div class="max-w-4xl mx-auto px-6">
-    <div class="max-w-2xl">
-      <h1 class="text-5xl sm:text-6xl lg:text-7xl leading-tight text-fg mb-6" style="font-family: 'Linea', serif;">
-        Judith Böhlert
-      </h1>
+<section class="py-24 sm:py-28">
+  <div class="max-w-5xl mx-auto px-6">
+    <p class="inline-flex items-center gap-2.5 text-sm text-fg-muted mb-6">
+      <span class="size-2 rounded-full bg-accent" aria-hidden="true"></span>
+      Freelance frontend tech lead in Berlin
+    </p>
 
-      <p class="text-xl sm:text-2xl font-serif text-fg-muted mb-6">
-        Frontend Tech Lead | React &amp; TypeScript
-      </p>
+    <h1 class="font-display text-6xl sm:text-8xl lg:text-[120px] leading-none text-fg mb-8">
+      Judith Böhlert
+    </h1>
 
-      <p class="text-base sm:text-lg leading-relaxed text-fg-muted mb-10 max-w-lg">
-        I build the thing, and make sure the team can build it too.
-      </p>
+    <p class="text-xl sm:text-2xl leading-normal text-fg-muted mb-12 max-w-2xl">
+      I
+      <span class="relative inline-block text-fg">
+        build the thing<svg
+          aria-hidden="true"
+          viewBox="0 0 140 12"
+          preserveAspectRatio="none"
+          class="absolute -left-0.5 -bottom-2.5 h-3 w-[calc(100%+4px)] text-accent"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          ><path class="doodle" d="M2 7c12-5 22 3 34-1s20-4 32 0 22 4 34-1 22-3 36 1"/></svg
+        ></span>, and make sure the team can build it too.
+    </p>
 
-      <div class="flex flex-col gap-3">
-        <div class="flex flex-wrap items-center gap-4">
-          <!-- Low Noise Newsletter -->
-          <a
-            href="https://lownoiseclub.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Low Noise Newsletter (opens in new tab)"
-            class="inline-flex items-center gap-1.5 text-sm font-medium text-fg hover:text-accent transition-colors duration-150 group"
-          >
-            Low Noise Newsletter
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="13"
-              height="13"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              class="opacity-50 group-hover:opacity-100 transition-opacity"
-            >
-              <path d="M7 7h10v10M7 17 17 7"/>
-            </svg>
-          </a>
-
-          <!-- LinkedIn -->
-          <a
-            href="https://www.linkedin.com/in/jboehlert/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Connect on LinkedIn (opens in new tab)"
-            class="inline-flex items-center gap-1.5 text-sm font-medium text-fg hover:text-accent transition-colors duration-150 group"
-          >
-            LinkedIn
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="13"
-              height="13"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              class="opacity-50 group-hover:opacity-100 transition-opacity"
-            >
-              <path d="M7 7h10v10M7 17 17 7"/>
-            </svg>
-          </a>
-        </div>
-
-        <!-- Email -->
-        <a
-          href="mailto:hello@judithboehlert.com"
-          aria-label="Send an email"
-          class="inline-flex items-center gap-1.5 text-sm font-medium text-fg-muted hover:text-accent transition-colors duration-150"
-        >
-          hello@judithboehlert.com
-        </a>
-      </div>
+    <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+      <a
+        href="https://lownoiseclub.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Low Noise Newsletter (opens in new tab)"
+        class={linkClass}
+      >
+        Low Noise Newsletter
+        <ArrowUpRight size={15} stroke-width={1.5} aria-hidden="true" />
+      </a>
+      <a
+        href="https://www.linkedin.com/in/jboehlert/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Connect on LinkedIn (opens in new tab)"
+        class={linkClass}
+      >
+        LinkedIn
+        <ArrowUpRight size={15} stroke-width={1.5} aria-hidden="true" />
+      </a>
+      <a
+        href="mailto:hello@judithboehlert.com"
+        aria-label="Send an email"
+        class="text-[15px] text-fg-muted underline decoration-1 underline-offset-4 decoration-fg-muted/40 hover:text-accent hover:decoration-accent transition-colors duration-150"
+      >
+        hello@judithboehlert.com
+      </a>
     </div>
   </div>
 </section>

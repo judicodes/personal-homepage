@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import Analytics from '@vercel/analytics/astro';
-import ThemeScript from '../components/ThemeScript.astro';
 import { ClientRouter } from 'astro:transitions';
 import { Font } from 'astro:assets';
 
@@ -37,22 +36,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
+    <meta name="theme-color" content="#0E0F11" />
+
     <!--
-      Self-hosted, no runtime request to Google. Three variable files in total:
-      Inter (all weights), Playfair normal, Playfair italic. All three render
-      above the fold here (nav, body copy, hero tagline), so all are preloaded.
-      Filter by style, not weight: a variable file's preload entry carries only
-      its first weight, so a {weight: 700} filter would never match.
+      Self-hosted, no runtime request to Google. Inter is the one variable web
+      font; Linea (the hero name) is a local file, preloaded because it sits
+      above the fold.
     -->
     <Font cssVariable="--font-inter" preload />
-    <Font cssVariable="--font-playfair-display" preload />
-    <ThemeScript />
+    <link rel="preload" href="/fonts/Linea-umlaut.woff2" as="font" type="font/woff2" crossorigin />
     <ClientRouter />
     <Analytics />
     <!-- Page-specific head tags, e.g. structured data. -->
     <slot name="head" />
   </head>
-  <body class="bg-surface text-fg transition-colors duration-300">
+  <body class="bg-surface text-fg">
     <slot />
   </body>
 </html>

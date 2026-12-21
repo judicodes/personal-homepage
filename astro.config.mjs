@@ -17,25 +17,11 @@ export default defineConfig({
         provider: fontProviders.google(),
         name: 'Inter',
         cssVariable: '--font-inter',
-        // 400 body, 500 for font-medium. Nothing uses font-semibold, so the
-        // 600 the old Google URL requested is dropped.
-        weights: [400, 500],
-        // Normal only, matching the previous URL: the one sans italic
-        // (About.astro) stays browser-synthesised.
+        // 400 body, 500 for links and labels, 600 for headings. Inter is
+        // the only web font besides the self-hosted Linea (global.css).
+        weights: [400, 500, 600],
         styles: ['normal'],
         fallbacks: ['system-ui', '-apple-system', 'sans-serif'],
-      },
-      {
-        provider: fontProviders.google(),
-        name: 'Playfair Display',
-        cssVariable: '--font-playfair-display',
-        // 700 normal for headings, 400 italic for the hero tagline. This is a
-        // cross-product, so 400 normal and 700 italic are also declared; the
-        // browser only fetches the faces a page actually uses.
-        weights: [400, 700],
-        styles: ['normal', 'italic'],
-        // Astro defaults to sans-serif; this family needs a serif chain.
-        fallbacks: ['Georgia', 'serif'],
       },
     ],
   },

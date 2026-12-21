@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import ThemeScript from '../components/ThemeScript.astro';
 import { ClientRouter } from 'astro:transitions';
 import { Font } from 'astro:assets';
 
@@ -20,14 +19,12 @@ const { title = 'Connect', description = 'Get in touch' } = Astro.props;
     <meta name="description" content={description} />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- Self-hosted. This page renders no italic, so that file is declared but
-         not preloaded. -->
+    <meta name="theme-color" content="#0E0F11" />
+    <!-- Self-hosted. -->
     <Font cssVariable="--font-inter" preload />
-    <Font cssVariable="--font-playfair-display" preload={[{ style: 'normal' }]} />
-    <ThemeScript />
     <ClientRouter />
   </head>
-  <body class="bg-surface text-fg transition-colors duration-200 min-h-screen flex flex-col items-center justify-center">
+  <body class="bg-surface text-fg min-h-screen flex flex-col items-center justify-center">
     <slot />
   </body>
 </html>
