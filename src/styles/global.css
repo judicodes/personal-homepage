@@ -101,13 +101,13 @@ body { min-height: 100vh; }
     animation-duration: 0.3s;
     animation-timing-function: ease-out;
   }
-  .reveal:not(.visible) :is(.doodle, .doodle-set :is(path, circle)) {
+  /* Wait until the doodle itself is on screen (set by the homepage script). */
+  [data-doodles='wait'] svg:not(.in-view) :is(.doodle, path, circle) {
     animation-play-state: paused;
   }
 }
 
-/* Moving doodles: the bat bobs, the ghost wanders, the flamingo balances,
-   the disco ball swings. Motion only when the
+/* Moving doodles: the bat bobs, the ghost wanders, the disco ball swings. Motion only when the
    visitor hasn't asked for less of it; otherwise they simply sit still. */
 @media (prefers-reduced-motion: no-preference) {
   .float {
@@ -118,10 +118,6 @@ body { min-height: 100vh; }
   }
   .wander {
     animation: wander 14s ease-in-out infinite;
-  }
-  .balance {
-    transform-origin: 50% 94%;
-    animation: balance 7s ease-in-out infinite;
   }
   .sway {
     transform-origin: 50% 0;
@@ -141,14 +137,6 @@ body { min-height: 100vh; }
   45%      { transform: translate(-48px, 4px) rotate(calc(var(--tilt, 0deg) - 10deg)); }
   70%      { transform: translate(-26px, 14px) rotate(calc(var(--tilt, 0deg) + 4deg)); }
   85%      { transform: translate(-6px, -6px) rotate(calc(var(--tilt, 0deg) + 8deg)); }
-}
-
-/* Rocking gently on one leg, pivoting at the foot. */
-@keyframes balance {
-  0%, 100% { transform: rotate(0deg); }
-  30%      { transform: rotate(-4deg); }
-  60%      { transform: rotate(2.5deg); }
-  80%      { transform: rotate(-1deg); }
 }
 
 @keyframes sway {

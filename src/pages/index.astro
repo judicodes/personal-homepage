@@ -48,5 +48,16 @@ const person = {
       { threshold: 0.1 }
     );
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Each doodle draws itself in only once it is on screen itself, not when
+    // its section appears: the flamingo, for one, sits far below its
+    // section's top. The data attribute turns on the CSS that holds them
+    // until then, so without JavaScript they simply draw in on load.
+    document.documentElement.dataset.doodles = 'wait';
+    const doodles = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in-view'); doodles.unobserve(e.target); } }),
+      { threshold: 0.5 }
+    );
+    document.querySelectorAll('svg.doodle-set, svg:has(> .doodle)').forEach((el) => doodles.observe(el));
   });
 </script>
