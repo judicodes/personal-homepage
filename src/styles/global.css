@@ -72,21 +72,41 @@ body { min-height: 100vh; }
    waits until the section scrolls into view. Paths are fully drawn by
    default, so with reduced motion nothing is hidden. */
 @media (prefers-reduced-motion: no-preference) {
+  /* Paths carry pathLength="1", so each one draws over the whole duration
+     whatever its real length. The dash starts just off the path, so no
+     round cap shows before drawing begins. */
   .doodle,
   .doodle-set :is(path, circle) {
-    stroke-dasharray: 300;
-    animation: doodle-draw 1.4s ease-out 0.4s both;
+    stroke-dasharray: 1 2;
+    animation: doodle-draw 2.2s ease-out 0.4s both;
   }
-  .doodle-late {
-    animation-delay: 1.5s;
+  /* Second stroke of the double underline follows the first. */
+  .doodle-second {
+    animation-delay: 1.9s;
+    animation-duration: 1.4s;
+  }
+  /* Arrow: the line keeps its speed to the end, then the head's two ends
+     follow straight on, one after the other. */
+  .doodle-arrow-line {
+    animation-duration: 1.8s;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.75, 1);
+  }
+  .doodle-arrow-end-1 {
+    animation-delay: 2.2s;
     animation-duration: 0.3s;
+    animation-timing-function: linear;
+  }
+  .doodle-arrow-end-2 {
+    animation-delay: 2.5s;
+    animation-duration: 0.3s;
+    animation-timing-function: ease-out;
   }
   .reveal:not(.visible) :is(.doodle, .doodle-set :is(path, circle)) {
     animation-play-state: paused;
   }
 }
 
-/* Floating doodles (ghost, bat) and the swinging disco ball. Motion only when the
+/* Floating doodles: the bat bobs, the ghost wanders, the disco ball swings. Motion only when the
    visitor hasn't asked for less of it; otherwise they simply sit still. */
 @media (prefers-reduced-motion: no-preference) {
   .float {
@@ -94,6 +114,9 @@ body { min-height: 100vh; }
   }
   .float-slow {
     animation: float 9s ease-in-out infinite;
+  }
+  .wander {
+    animation: wander 14s ease-in-out infinite;
   }
   .sway {
     transform-origin: 50% 0;
@@ -106,13 +129,22 @@ body { min-height: 100vh; }
   50%      { transform: translateY(-8px) rotate(calc(var(--tilt, 0deg) + 3deg)); }
 }
 
+/* A slow, irregular loop: drifts left and up, dips, comes back. */
+@keyframes wander {
+  0%, 100% { transform: translate(0, 0) rotate(var(--tilt, 0deg)); }
+  20%      { transform: translate(-22px, -12px) rotate(calc(var(--tilt, 0deg) - 6deg)); }
+  45%      { transform: translate(-48px, 4px) rotate(calc(var(--tilt, 0deg) - 10deg)); }
+  70%      { transform: translate(-26px, 14px) rotate(calc(var(--tilt, 0deg) + 4deg)); }
+  85%      { transform: translate(-6px, -6px) rotate(calc(var(--tilt, 0deg) + 8deg)); }
+}
+
 @keyframes sway {
   0%, 100% { transform: rotate(-3deg); }
   50%      { transform: rotate(3deg); }
 }
 
 @keyframes doodle-draw {
-  from { stroke-dashoffset: 300; }
+  from { stroke-dashoffset: 1.01; }
   to   { stroke-dashoffset: 0; }
 }
 

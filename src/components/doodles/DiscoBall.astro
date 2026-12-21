@@ -5,16 +5,16 @@ const { class: className, style } = Astro.props;
 
 <!-- Hangs on a string from the top edge, so the viewBox starts above 0. -->
 <svg viewBox="0 -40 64 140" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class:list={["doodle-set", className]} style={style}>
-  <path d="M32 -40v70.5"/>
-  <path d="M29.5 30.5h5v4.5h-5z"/>
-  <circle cx="32" cy="59" r="24"/>
-  <path d="M11.5 47c13 4.5 28 4.5 41 0"/>
-  <path d="M8 59c15 5 33 5 48 0"/>
-  <path d="M11.5 71c13 4.5 28 4.5 41 0"/>
-  <path d="M32 35c-9 9-9 39 0 48"/>
-  <path d="M32 35c9 9 9 39 0 48"/>
-  <path d="M32 35v48"/>
-  <path d="M55 32.5c.3 2.5 1.2 3.5 3.5 3.8-2.3.3-3.2 1.3-3.5 3.8-.3-2.5-1.2-3.5-3.5-3.8 2.3-.3 3.2-1.3 3.5-3.8z"/>
-  <path d="M8 84c.2 1.8.9 2.6 2.6 2.8-1.7.2-2.4 1-2.6 2.8-.2-1.8-.9-2.6-2.6-2.8 1.7-.2 2.4-1 2.6-2.8z"/>
-  <path d="M9.5 38.5c.2 1.6.8 2.3 2.3 2.5-1.5.2-2.1.9-2.3 2.5-.2-1.6-.8-2.3-2.3-2.5 1.5-.2 2.1-.9 2.3-2.5z"/>
+  <path pathLength="1" d="M32 -40v70.5"/>
+  <path pathLength="1" d="M29.5 30.5h5v4.5h-5z"/>
+  <circle pathLength="1" cx="32" cy="59" r="24"/>
+  <path pathLength="1" d="M11.5 47c13 4.5 28 4.5 41 0"/>
+  <path pathLength="1" d="M8 59c15 5 33 5 48 0"/>
+  <path pathLength="1" d="M11.5 71c13 4.5 28 4.5 41 0"/>
+  <path pathLength="1" d="M32 35c-9 9-9 39 0 48"/>
+  <path pathLength="1" d="M32 35c9 9 9 39 0 48"/>
+  <path pathLength="1" d="M32 35v48"/>
+  <path pathLength="1" d="M55 32.5c.3 2.5 1.2 3.5 3.5 3.8-2.3.3-3.2 1.3-3.5 3.8-.3-2.5-1.2-3.5-3.5-3.8 2.3-.3 3.2-1.3 3.5-3.8z"/>
+  <path pathLength="1" d="M8 84c.2 1.8.9 2.6 2.6 2.8-1.7.2-2.4 1-2.6 2.8-.2-1.8-.9-2.6-2.6-2.8 1.7-.2 2.4-1 2.6-2.8z"/>
+  <path pathLength="1" d="M9.5 38.5c.2 1.6.8 2.3 2.3 2.5-1.5.2-2.1.9-2.3 2.5-.2-1.6-.8-2.3-2.3-2.5 1.5-.2 2.1-.9 2.3-2.5z"/>
 </svg>
