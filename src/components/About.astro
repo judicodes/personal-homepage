@@ -1,12 +1,15 @@
 ---
 import { Image } from "astro:assets";
 import photo from "../assets/judi1_square_small.jpeg";
+import Flamingo from "./doodles/Flamingo.astro";
+import Stars from "./doodles/Stars.astro";
 ---
 
 <section id="hello" class="pb-24 sm:pb-28 reveal scroll-mt-20">
   <div class="max-w-5xl mx-auto px-6 flex flex-wrap items-start gap-12 md:gap-16">
     <!-- Photo -->
-    <div class="relative w-full max-w-60 md:max-w-80 md:flex-[1_1_260px]">
+    <div class="w-full max-w-60 md:max-w-80 md:flex-[1_1_260px]">
+      <div class="relative">
       <Image
         src={photo}
         alt="Judith Böhlert"
@@ -17,27 +20,17 @@ import photo from "../assets/judi1_square_small.jpeg";
       <p class="absolute left-4 bottom-4 px-3.5 py-2 rounded-full bg-surface text-[13px] text-fg">
         I read, I speak, I write, I code.
       </p>
+      </div>
+      <!-- Flamingo standing below the photo -->
+      <Flamingo class="hidden md:block mx-auto mt-12 w-[90px] h-[150px] text-accent" />
     </div>
 
     <!-- Bio -->
     <div class="flex-[999_1_440px] min-w-0">
       <h2 class="flex items-center gap-3.5 text-4xl sm:text-[40px] font-semibold tracking-tight text-fg mb-7">
         Hello.
-        <!-- Hand-drawn sparkle -->
-        <svg
-          aria-hidden="true"
-          width="32"
-          height="32"
-          viewBox="0 0 32 32"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="text-accent -rotate-12"
-        >
-          <path class="doodle" d="M16 3c.6 5 2.4 8.4 9 10-6.6 1.6-8.4 5-9 10-.6-5-2.4-8.4-9-10 6.6-1.6 8.4-5 9-10z" />
-        </svg>
+        <!-- Cluster of hand-drawn sparkles -->
+        <Stars class="w-12 h-10 text-accent -translate-y-1" />
       </h2>
       <div class="space-y-4.5 text-[17px] leading-[1.7] text-fg-muted">
         <p>

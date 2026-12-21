@@ -26,7 +26,7 @@
   --color-line:         #25272B; /* Slate line: borders, dividers */
   --color-fg:           #F1EFEA; /* Paper: text */
   --color-fg-muted:     #9A9DA3; /* Fog: secondary text */
-  --color-accent:       #F2A5BC; /* Rose: accent */
+  --color-accent:       #FF7FB0; /* Peony: accent */
   --color-accent-on:    #0E0F11; /* Ink: text on accent */
 }
 
@@ -67,17 +67,48 @@ body { min-height: 100vh; }
   }
 }
 
-/* Hand-drawn doodles: each path with .doodle draws itself in. Inside a
-   .reveal section it waits until the section scrolls into view. Paths are
-   fully drawn by default, so with reduced motion nothing is hidden. */
+/* Hand-drawn doodles: each path with .doodle, and every path in a
+   .doodle-set illustration, draws itself in. Inside a .reveal section it
+   waits until the section scrolls into view. Paths are fully drawn by
+   default, so with reduced motion nothing is hidden. */
 @media (prefers-reduced-motion: no-preference) {
-  .doodle {
+  .doodle,
+  .doodle-set :is(path, circle) {
     stroke-dasharray: 300;
     animation: doodle-draw 1.4s ease-out 0.4s both;
   }
-  .reveal:not(.visible) .doodle {
+  .doodle-late {
+    animation-delay: 1.5s;
+    animation-duration: 0.3s;
+  }
+  .reveal:not(.visible) :is(.doodle, .doodle-set :is(path, circle)) {
     animation-play-state: paused;
   }
+}
+
+/* Floating doodles (flamingo, disco ball, ghost, bat). Motion only when the
+   visitor hasn't asked for less of it; otherwise they simply sit still. */
+@media (prefers-reduced-motion: no-preference) {
+  .float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .float-slow {
+    animation: float 9s ease-in-out infinite;
+  }
+  .sway {
+    transform-origin: 50% 0;
+    animation: sway 5s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+  50%      { transform: translateY(-8px) rotate(calc(var(--tilt, 0deg) + 3deg)); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg); }
 }
 
 @keyframes doodle-draw {

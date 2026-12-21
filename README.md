@@ -44,7 +44,7 @@ Dark only, no theme toggle. All colours live as Tailwind theme tokens in `src/st
 | Slate Line    | `#25272B` | `line`       | Borders and dividers        |
 | Paper         | `#F1EFEA` | `fg`         | Text                        |
 | Fog           | `#9A9DA3` | `fg-muted`   | Secondary text              |
-| Rose          | `#F2A5BC` | `accent`     | Doodles, icons, hover, focus |
+| Peony         | `#FF7FB0` | `accent`     | Doodles, icons, hover, focus |
 
 Type: Linea for the name in the hero only, Inter for everything else. Icons: [Tabler](https://tabler.io/icons) outline, via `src/components/Icon.astro`.
 

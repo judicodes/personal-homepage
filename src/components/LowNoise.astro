@@ -1,9 +1,14 @@
 ---
 import Icon from './Icon.astro';
+import Bat from './doodles/Bat.astro';
 ---
 
 <section id="low-noise" class="pb-24 sm:pb-28 reveal scroll-mt-20">
-  <div class="max-w-5xl mx-auto px-6">
+  <div class="relative max-w-5xl mx-auto px-6">
+    <!-- Bat flying past above the card -->
+    <div class="hidden md:block absolute -top-14 right-[24%] float" style="--tilt: -10deg; transform: rotate(-10deg)">
+      <Bat class="w-[110px] h-[55px] text-accent" />
+    </div>
     <div
       class="rounded-2xl border border-line bg-raised p-8 sm:p-12 flex flex-wrap items-center justify-between gap-10"
     >
@@ -34,8 +39,9 @@ import Icon from './Icon.astro';
           stroke-linejoin="round"
           class="hidden sm:block text-accent"
         >
-          <path class="doodle" d="M3 30c8-14 22-22 38-19 6 1 11 4 15 8" />
-          <path d="M50 13l7 7-9 2" />
+          <path class="doodle" d="M4 6C10 30 38 34 58 20" />
+          <!-- Head is symmetric about the curve's end tangent, tip at the line end -->
+          <path class="doodle doodle-late" d="M49.3 19.8L58 20l-3.3 8.4" />
         </svg>
         <a
           href="https://lownoiseclub.com"

@@ -1,13 +1,19 @@
 ---
 // Hero section: eyebrow, name, tagline with a hand-drawn underline, links.
 import Icon from './Icon.astro';
+import DiscoBall from './doodles/DiscoBall.astro';
 
 const linkClass =
   'inline-flex items-center gap-1.5 text-[15px] font-medium text-fg underline decoration-1 underline-offset-4 decoration-fg/40 hover:text-accent hover:decoration-accent transition-colors duration-150';
 ---
 
 <section class="py-24 sm:py-28">
-  <div class="max-w-5xl mx-auto px-6">
+  <div class="relative max-w-5xl mx-auto px-6">
+    <!-- Disco ball hanging into the empty space beside the name -->
+    <div class="hidden md:block absolute -top-24 sm:-top-28 right-6 lg:right-14 sway">
+      <DiscoBall class="w-24 h-[210px] text-accent" />
+    </div>
+
     <p class="inline-flex items-center gap-2.5 text-sm text-fg-muted mb-6">
       <span class="size-2 rounded-full bg-accent" aria-hidden="true"></span>
       Freelance frontend tech lead in Berlin
@@ -19,17 +25,17 @@ const linkClass =
 
     <p class="text-xl sm:text-2xl leading-normal text-fg-muted mb-12 max-w-2xl">
       I
-      <span class="relative inline-block text-fg">
+      <span class="relative inline-block">
         build the thing<svg
           aria-hidden="true"
-          viewBox="0 0 140 12"
+          viewBox="0 0 140 14"
           preserveAspectRatio="none"
-          class="absolute -left-0.5 -bottom-2.5 h-3 w-[calc(100%+4px)] text-accent"
+          class="absolute -left-0.5 -bottom-3 h-3.5 w-[calc(100%+6px)] text-accent"
           fill="none"
           stroke="currentColor"
           stroke-width="1.8"
           stroke-linecap="round"
-          ><path class="doodle" d="M2 7c12-5 22 3 34-1s20-4 32 0 22 4 34-1 22-3 36 1"/></svg
+          ><path class="doodle" d="M3 9.5c8-1.6 15-3.6 24-3.9 8-.3 12 2.4 20 2.6 11 .3 17-3.8 29-4.2 9-.3 13 1.9 21 1.7 11-.4 22-3.2 33-2.4 2.5.2 4 .6 5 1.1"/></svg
         ></span>, and make sure the team can build it too.
     </p>
 
